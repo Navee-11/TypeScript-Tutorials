@@ -1,3 +1,5 @@
+//main.ts → Control flow
+
 import "./css/style.css";
 import FullList from "./model/FullList";
 import ListItem from "./model/ListItem";

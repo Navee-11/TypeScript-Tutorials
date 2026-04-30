@@ -28,6 +28,15 @@ export default class FullList implements List {
         itemObj._checked,
       );
       FullList.instance.addItem(newListItem);
+      FullList.instance;
+
+      //1.Accesses the single shared instance of your FullList class.
+      //This comes from:
+      // Ensures there’s only one list used across the app.
+      // .addItem(...)
+      // Calls the public method on that instance.
+      // newListItem
+      // The ListItem object you just created from stored data.
     });
   }
 

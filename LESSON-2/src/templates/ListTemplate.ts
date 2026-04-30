@@ -1,3 +1,12 @@
+//Controls the UI render
+/* 
+| Layer         | Class          |
+| ------------- | -------------- |
+| Data          | `ListItem`     |
+| State Manager | `FullList`     |
+| UI Renderer   | `ListTemplate` | 
+*/
+
 import FullList from "../model/FullList";
 
 interface DOMList {
@@ -22,9 +31,9 @@ export default class ListTemplate implements DOMList {
       li.className = "item";
       const check = document.createElement("input") as HTMLInputElement;
       check.type = "checkbox";
-      check.id = element.id;
+      check.id = element.id; //getter is called
       check.tabIndex = 0;
-      check.checked = element.checked;
+      check.checked = element.checked; //getter is called
       li.append(check);
 
       check.addEventListener("change", () => {
@@ -33,8 +42,8 @@ export default class ListTemplate implements DOMList {
       });
 
       const label = document.createElement("label") as HTMLLabelElement;
-      label.htmlFor = element.id;
-      label.textContent = element.item;
+      label.htmlFor = element.id; //getter
+      label.textContent = element.item; //getter
       li.append(label);
 
       const button = document.createElement("button") as HTMLButtonElement;

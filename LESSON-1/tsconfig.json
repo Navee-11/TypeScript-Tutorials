@@ -40,7 +40,7 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true
-    // "noEmitOnError": true
+    //"noEmitOnError": true
   },
   "include": ["src"] //Include all TypeScript files in the src directory. This ignores any files in the build directory, ensuring that only source files are compiled and not root-level JavaScript files.
 }

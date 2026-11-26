@@ -1,9 +1,41 @@
-// let myName: String = "Dave";
-// myName = 2;Type 'number' is not assignable to type 'String'.
+// let myName = "Dave";
+// myName = 2; //Type 'number' is not assignable to type 'String'.
 // myName = "John";
+// console.log(myName);
+// let a: number = 12;
+// let b: string = 6;
+// let c: number = 2;
+// console.log(a / b);
+// console.log(b / c);
+//'sum' is declared but its value is never read.Typescript can infer the type
+/* const sum = (a: number, b: string) => {
+  return a + b;
+}; */
+// console.log(sum(3, 4));
+//Union
+let album;
+let isActive;
+let re = /\w+/g;
+//Arrays
+let stringArr = ["one", "Hey", "Naveen"];
+let guitars = ["Strat", "Les Paul", 1230];
+let mixedData = ["eVH", 1984, true];
+//stringArr[0] = 42; //Type 'number' is not assignable to type 'string'.
+// stringArr.push(42); //Argument of type 'number' is not assignable to parameter of type 'string'.
+// console.log(stringArr);
+// guitars.push(true); //Argument of type 'boolean' is not assignable to parameter of type 'string | number'.
+// guitars.unshift("Jim");
+/* let test = [];
+let bands: string[] = [];
+bands.push("Van Halen"); */
+//Tuple
+let myTuple = ["Dave", 42, true];
+let mixed = ["Gray", 1, false];
+myTuple = mixed; //Type '(string | number | boolean)[]' is not assignable to type '[string, number, boolean]'.
+// interface User3 =stringOrNumber;
 //Literal types
-let myName;
-let userName;
+// let myName: "Dave";
+// let userName: "Dave" | "John" | "Amy";//Just like consts
 //Functions
 const add = (a, b) => {
     return a + b;
@@ -18,7 +50,7 @@ logMsg(add(2, 3));
 let subtract = function (c, d) {
     return c - d;
 };
-//Basically interface is used widely in clasess
+//Basically interface does the same job as is used widely in clasess
 /* interface MathFunction {
   (a: number, b: number): number;
 } */
@@ -66,7 +98,7 @@ const total = (a, ...nums) => {
     return a + nums.reduce((prev, curr) => prev + curr);
 };
 logMsg(total(10, 2, 3, 4, 5));
-//Never
+//Never-Example infinite loop
 const createError = (errMsg) => {
     throw new Error(errMsg);
 };
@@ -79,53 +111,36 @@ const infinite = () => {
     }
 };
 //Where never type be useful
-/* const numberOrString = (value: string | number): string => {
-  if (typeof value === "string") return "string";
-  if (typeof value === "number") return "number";
-  return createError("This should never happen");
-}; */
-// So logically, there’s no other possible type left. That last line is a safeguard.
-// How never helps:
-// TypeScript understands that createError() never returns
-// So it doesn’t expect a valid string return after that line
-// This keeps your function type-safe without forcing fake return values
-//Custom Typeguard
-/* const isNumber = (value: any): boolean => {
-  return typeof value === "number" ? true : false;
+const numberOrString = (value) => {
+    if (typeof value === "string")
+        return "string";
+    if (typeof value === "number")
+        return "number";
+    return createError("This should never happen");
 };
-
-const numberOrString = (value: string | number): string => {
-  if (typeof value === "string") return "string";
-  if (isNumber(value)) return "number";
-  return createError("This should never happen");
-}; */
-//Type Assertions
-/* type One = string;
-type Two = string | number;
-type Three = "Hello"; */
 //convert to more or less specific
-/* let a: One = "hello";
-let b = a as Two; //Less specific
-let c = a as Three; //more specific
-
-let d = <One>"world";
-let e = <string | number>"world";
-
-const addOrConcat = (a: number, b: number, c: "add" | "concat") => {
-  if (c === "add") return a + b;
-  return "" + a + b;
-}; */
+let a = "hello";
+let b = a; //Less specific
+let c = a; //more specific
+let d = "world";
+let e = "world";
+console.log(d, e);
+const addOrConcat = (a, b, c) => {
+    if (c === "add")
+        return a + b;
+    return "" + a + b;
+};
 // let myVal: string = addOrConcat(2, 2, "concat"); //Type 'string | number' is not assignable to type 'string'.Type 'number' is not assignable to type 'string'.
 // let myVal: string = addOrConcat(2, 2, "concat") as string; //Type assertions I know I'm getting string
 //Becareful TS sees no problem - but string is returned
 // let myVal: number = addOrConcat(2, 2, "concat") as number;
 // 10 as string;
 //Conversion of type 'number' to type 'string' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
-// let i = 10 as unknown as string;
-//Where assertions are useful
-// const img = document.querySelector("img"); //const img: HTMLImageElement | null
-//const myImg = document.getElementById("#myID"); //const myImg: HTMLElement | null
-//myImg.src//Property 'src' does not exist on type 'HTMLElement'.
+let i = 10;
+//Where assertions are useful-DOM manipulation and HTML elements
+const img = document.querySelector("img"); //const img: HTMLImageElement | null
+const myImg = document.getElementById("#myID"); //const myImg: HTMLElement | null
+// myImg.src//Property 'src' does not exist on type 'HTMLElement'.
 /* const myImg = document.getElementById("img") as HTMLImageElement;
 myImg.src; */
 // const myimg = document.querySelector("#myID");//const img: Element | null
@@ -133,20 +148,19 @@ myImg.src; */
 //const myimg: Element
 //Copyright.js
 //1st Variation
-/* const year: HTMLElement | null = document.getElementById("year");
-let thisYear: string = new Date().getFullYear().toString();
+const year = document.getElementById("year");
+let thisYear = new Date().getFullYear().toString();
 // year.setAttribute("date-time", thisYear); //'year' is possibly 'null'.
 if (year) {
-  year.setAttribute("date-time", thisYear);
-  year.textContent = thisYear;
+    year.setAttribute("date-time", thisYear);
+    year.textContent = thisYear;
 }
-
-console.log(year); */
+console.log(year);
 //2nd Using Assertions
 /* const year = document.getElementById("year") as HTMLSpanElement;
 let thisYear: string = new Date().getFullYear().toString();
 // year.setAttribute("date-time", thisYear); //'year' is possibly 'null'.
-
+//If is not required here because we are definite telling ts that we have htmlspanelement
 year.setAttribute("date-time", thisYear);
 year.textContent = thisYear;
 
@@ -162,15 +176,14 @@ console.log(year); */
     this.music = music;
     this.age = age;
   }
-}
- */
+} */
 //All the boiler plate can be reduced using access modifiers
 class Coder {
     name;
     music;
     age;
     lang;
-    secondLang;
+    secondLang; //If we are not initializing this variable
     constructor(name, music, age, lang = "Typescript") {
         this.name = name;
         this.music = music;
@@ -181,6 +194,7 @@ class Coder {
         this.age = age;
         this.lang = lang;
     }
+    //Assignment in the body is not required- Because TypeScript automatically generates them when it sees access modifiers in constructor parameters.
     getAge() {
         return `Hello, I'm ${this.age}`;
     }
@@ -239,7 +253,7 @@ console.log(John.id);
 const Amy = new Peeps("Amy");
 console.log(Peeps.count);
 console.log(Amy.id);
-//Getter and setter
+//Getter and setter-It is
 class Bands {
     dataState;
     constructor() {
@@ -250,6 +264,7 @@ class Bands {
     }
     set data(value) {
         if (Array.isArray(value) && value.every((el) => typeof el === "string")) {
+            // return this.dataState = value;//Setters cannot return a value.ts(2408)
             this.dataState = value;
             return;
         }
@@ -267,19 +282,33 @@ const todaysTransactions = {
     Pizza: -10,
     Books: -5,
     Job: 50,
-    Dave: 42,
 };
-const todaysNet = (transactions) => {
-    let total = 0;
-    for (const transaction in transactions) {
-        const value = transactions[transaction];
-        if (value !== undefined) {
-            total += value;
-        }
+//This can also be used to add properties to this
+/* interface TransactionObj {
+  [index: string]: number; //Keys-string,value-numbers
+  Pizza: number;
+  Books: number;
+  Job: number;
+}
+
+const todaysTransactions: TransactionObj = {
+  Pizza: -10,
+  Books: -5,
+  Job: 50,
+  Dave: 42,
+}; */
+/* const todaysNet = (transactions: TransactionObj): number => {
+  let total = 0;
+  for (const transaction in transactions) {
+    const value = transactions[transaction];
+    if (value !== undefined) {
+      total += value;
     }
-    return total;
-};
-console.log(todaysNet(todaysTransactions));
+  }
+  return total;
+}; */
+// console.log(todaysNet(todaysTransactions));
+console.log(todaysTransactions["Dave"]); //Undefined -But typescript does not throw error
 const student = {
     name: "Naveen",
     GPA: 3.5,

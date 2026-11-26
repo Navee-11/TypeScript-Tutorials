@@ -1,0 +1,158 @@
+Quiz
+
+1.B
+2.B
+3.B
+4.A
+5.B
+6.B
+7.B
+8.C
+9.A
+10.B
+11.A
+12.B
+13.B
+14.A
+
+Short Answer challenges
+1.In Array Data can be in any order  but if we need the data to be in specific order we use tuples
+2.to protect tuple from being modified
+3.To specify that it will not be changed
+4. We cannot use method on the optional parameters if will throw error
+5.No Idea
+
+Practice Tasks
+
+1.
+//Interface
+interface Musician {
+name:string,
+instrument:string,
+active?:boolean,
+albums:(string|number)[],
+}
+//Type
+type Musician = {
+name:string,
+instrument:string,
+active?:boolean,
+albums:(string|number)[],
+}
+Valid Object
+let obj:Musicican={
+    name:"Alpha",
+    instrument:"Guitar",
+    active:true,
+    albums:["Jailer 2","Scene"]
+}
+Invalid Object
+let obj:Musicican={
+    name:"Alpha",
+    instrument:"Guitar",
+    active:true,
+    albums:"Jailer"
+}
+
+2.type stringOrnumber= string|number;
+let func=(a:stringOrnumber)=>{
+    if(typeof a==="string"){
+        return "string"
+    }
+     if(typeof a==="number"){
+        return "number"
+    }
+    return throw new Error("this should not happen")
+}
+
+3.
+//default value
+const calc=(a:number,b:number,c?:number=a):number=>{
+    return a+b+c;
+}
+//Rest parameters
+const calc=(a:number,...num:number[]):number=>{
+    retrun a+ num.reduce((acc,curr)=>acc+curr)
+}
+
+4. const year=document.getElementById("id") as HTMLSpanElement
+year.textContent=new Date().getFullYear().toString();
+const year:HTMLElement|null=document.getElementById("id");
+if(year){
+year.textContent=new Date().getFullYear().toString();
+}
+
+5.Class Coder{
+    constructor(public name:string,public music:string,private age:number,protected lang:string){}
+}
+
+Class WebDev extends Coder{
+    constructor(
+        name: string,
+        music: string,
+        age: number,
+        lang: string
+    ) {
+        super(name, music, age, lang);
+    }
+
+    getLang():{
+        console.log("The language is",this.lang);
+    }
+}
+const dev=new WebDev("Naveen","POP",23,"English");
+WebDev.getLang();
+console.log(WebDev.age);//Age can only be accessed within the parent Class
+
+6.
+Class Guitarist implements Musician{
+    constructor(name:string,instrument:string){
+        this.name=name;
+         this.instrument=instrument;
+    }
+    play(action:string):string=>{
+        console.log(`${this.name} ${action} the ${this.instrument})
+    }
+    }
+
+    const guitar=new Guitarist("Himmy","guitar");
+    guitar.play("Strums");
+
+
+    15.b
+    16.B
+    17.B
+    18.b
+    19.A
+    20.a
+    21.B
+    22.A
+    23.a
+    24.B
+    25.b
+    26.C
+    27.B
+    28.b
+
+    One question per concepts
+
+29.b
+30.c
+31.B
+32.C
+33.A
+34.B
+35.B
+36.A
+37.B
+38.B
+39.A
+40.B
+41.B
+42.B
+43.A
+44.A
+45.A
+46.A
+47.A
+48.

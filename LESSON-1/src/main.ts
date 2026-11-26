@@ -1,24 +1,31 @@
-// let myName: String = "Dave";
-// myName = 2;Type 'number' is not assignable to type 'String'.
+// let myName = "Dave";
+// myName = 2; //Type 'number' is not assignable to type 'String'.
 // myName = "John";
+// console.log(myName);
+// let a: number = 12;
+// let b: string = 6;
+// let c: number = 2;
+// console.log(a / b);
+// console.log(b / c);
 
 //'sum' is declared but its value is never read.Typescript can infer the type
 /* const sum = (a: number, b: string) => {
   return a + b;
 }; */
+// console.log(sum(3, 4));
 //Union
-/* let album: string | number;
+let album: string | number;
 let isActive: number | boolean;
-let re: RegExp = /\w+/g; */
+let re: RegExp = /\w+/g;
 
 //Arrays
-/* let stringArr = ["one", "Hey", "Naveen"];
+let stringArr = ["one", "Hey", "Naveen"];
 let guitars = ["Strat", "Les Paul", 1230];
-let mixedData = ["eVH", 1984, true]; */
+let mixedData = ["eVH", 1984, true];
 
-// stringArr[0] = 42; //Type 'number' is not assignable to type 'string'.
-// stringArr.push(42);//Argument of type 'number' is not assignable to parameter of type 'string'.
-
+//stringArr[0] = 42; //Type 'number' is not assignable to type 'string'.
+// stringArr.push(42); //Argument of type 'number' is not assignable to parameter of type 'string'.
+// console.log(stringArr);
 // guitars.push(true); //Argument of type 'boolean' is not assignable to parameter of type 'string | number'.
 // guitars.unshift("Jim");
 
@@ -27,9 +34,9 @@ let bands: string[] = [];
 bands.push("Van Halen"); */
 
 //Tuple
-//let myTuple: [string, number, boolean] = ["Dave", 42, true];
-//let mixed = ["Gray", 1, false];
-// myTuple = mixed;//Type '(string | number | boolean)[]' is not assignable to type '[string, number, boolean]'.
+let myTuple: readonly [string, number, boolean] = ["Dave", 42, true];
+let mixed = ["Gray", 1, false] as const;
+myTuple = mixed; //Type '(string | number | boolean)[]' is not assignable to type '[string, number, boolean]'.
 //   Target requires 3 element(s) but source may have fewer.
 // myTuple[3] = 43;//Type '43' is not assignable to type 'undefined'.
 
@@ -91,7 +98,8 @@ console.log(greet(ebh)); */
   //   return `Hello ${user.name.toLowerCase()} `; //'user.name' is possibly 'undefined'. ANd we cannot use methods on optional props
   return `Hello ${user.name?.toLowerCase()} `;
 }; */
-/* const greet1 = (user: User) => {
+/* Narrowing down the types 
+const greet1 = (user: User) => {
   if (user.name) {
     return `Hello ${user.name.toLowerCase()}`;
   }
@@ -113,17 +121,19 @@ console.log(Grade.A); */
 
 //Type Aliases
 type stringOrNumber = string | number;
-type User = {
+/* type User = {
   name?: string;
   active: boolean;
-  albums: stringOrNumber[];
-};
+  albums: stringOrNumber[]; //Type aliases
+}; */
 
 type UserId = stringOrNumber;
 
+// interface User3 =stringOrNumber;
+
 //Literal types
-let myName: "Dave";
-let userName: "Dave" | "John" | "Amy";
+// let myName: "Dave";
+// let userName: "Dave" | "John" | "Amy";//Just like consts
 
 //Functions
 
@@ -147,7 +157,7 @@ let subtract = function (c: number, d: number): number {
 //Type aliases is used mostly with functions
 type MathFunction = (a: number, b: number) => number;
 
-//Basically interface is used widely in clasess
+//Basically interface does the same job as is used widely in clasess
 /* interface MathFunction {
   (a: number, b: number): number;
 } */
@@ -204,9 +214,9 @@ const total = (a: number, ...nums: number[]): number => {
 };
 logMsg(total(10, 2, 3, 4, 5));
 
-//Never
+//Never-Example infinite loop
 
-const createError = (errMsg: string) => {
+const createError = (errMsg: string): never => {
   throw new Error(errMsg);
 };
 const infinite = () => {
@@ -218,11 +228,11 @@ const infinite = () => {
 };
 
 //Where never type be useful
-/* const numberOrString = (value: string | number): string => {
+const numberOrString = (value: string | number): string => {
   if (typeof value === "string") return "string";
   if (typeof value === "number") return "number";
   return createError("This should never happen");
-}; */
+};
 // So logically, there’s no other possible type left. That last line is a safeguard.
 
 // How never helps:
@@ -235,6 +245,7 @@ const infinite = () => {
   return typeof value === "number" ? true : false;
 };
 
+//Use of Never guard
 const numberOrString = (value: string | number): string => {
   if (typeof value === "string") return "string";
   if (isNumber(value)) return "number";
@@ -243,22 +254,23 @@ const numberOrString = (value: string | number): string => {
 
 //Type Assertions
 
-/* type One = string;
+type One = string;
 type Two = string | number;
-type Three = "Hello"; */
+type Three = "Hello";
 
 //convert to more or less specific
-/* let a: One = "hello";
+let a: One = "hello";
 let b = a as Two; //Less specific
 let c = a as Three; //more specific
 
 let d = <One>"world";
 let e = <string | number>"world";
+console.log(d, e);
 
 const addOrConcat = (a: number, b: number, c: "add" | "concat") => {
   if (c === "add") return a + b;
   return "" + a + b;
-}; */
+};
 
 // let myVal: string = addOrConcat(2, 2, "concat"); //Type 'string | number' is not assignable to type 'string'.Type 'number' is not assignable to type 'string'.
 // let myVal: string = addOrConcat(2, 2, "concat") as string; //Type assertions I know I'm getting string
@@ -268,12 +280,13 @@ const addOrConcat = (a: number, b: number, c: "add" | "concat") => {
 
 // 10 as string;
 //Conversion of type 'number' to type 'string' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
-// let i = 10 as unknown as string;
+let i = 10 as unknown as string;
 
-//Where assertions are useful
-// const img = document.querySelector("img"); //const img: HTMLImageElement | null
-//const myImg = document.getElementById("#myID"); //const myImg: HTMLElement | null
-//myImg.src//Property 'src' does not exist on type 'HTMLElement'.
+//Where assertions are useful-DOM manipulation and HTML elements
+const img = document.querySelector("img"); //const img: HTMLImageElement | null
+const myImg = document.getElementById("#myID"); //const myImg: HTMLElement | null
+// myImg.src//Property 'src' does not exist on type 'HTMLElement'.
+
 /* const myImg = document.getElementById("img") as HTMLImageElement;
 myImg.src; */
 
@@ -284,7 +297,7 @@ myImg.src; */
 //Copyright.js
 
 //1st Variation
-/* const year: HTMLElement | null = document.getElementById("year");
+const year: HTMLElement | null = document.getElementById("year");
 let thisYear: string = new Date().getFullYear().toString();
 // year.setAttribute("date-time", thisYear); //'year' is possibly 'null'.
 if (year) {
@@ -292,13 +305,13 @@ if (year) {
   year.textContent = thisYear;
 }
 
-console.log(year); */
+console.log(year);
 
 //2nd Using Assertions
 /* const year = document.getElementById("year") as HTMLSpanElement;
 let thisYear: string = new Date().getFullYear().toString();
 // year.setAttribute("date-time", thisYear); //'year' is possibly 'null'.
-
+//If is not required here because we are definite telling ts that we have htmlspanelement 
 year.setAttribute("date-time", thisYear);
 year.textContent = thisYear;
 
@@ -316,22 +329,23 @@ console.log(year); */
     this.music = music;
     this.age = age;
   }
-}
- */
+} */
+
 //All the boiler plate can be reduced using access modifiers
 class Coder {
-  secondLang!: string;
+  secondLang!: string; //If we are not initializing this variable
   constructor(
     public name: string,
     public readonly music: string,
     private age: number,
-    protected lang: string = "Typescript",
+    protected lang: string = "Typescript", //Optional parameter
   ) {
     this.name = name;
     this.music = music;
     this.age = age;
     this.lang = lang;
   }
+  //Assignment in the body is not required- Because TypeScript automatically generates them when it sees access modifiers in constructor parameters.
   public getAge() {
     return `Hello, I'm ${this.age}`;
   }
@@ -408,7 +422,7 @@ const Amy = new Peeps("Amy");
 console.log(Peeps.count);
 console.log(Amy.id);
 
-//Getter and setter
+//Getter and setter-It is
 class Bands {
   private dataState: string[];
   constructor() {
@@ -419,6 +433,7 @@ class Bands {
   }
   public set data(value: string[]) {
     if (Array.isArray(value) && value.every((el) => typeof el === "string")) {
+      // return this.dataState = value;//Setters cannot return a value.ts(2408)
       this.dataState = value;
       return;
     } else throw new Error("param is not an array of string");
@@ -433,25 +448,25 @@ console.log(MyBands.data);
 
 //Index signatures-These are useful when creating an object but you do not know the name of the keys but you know the structure
 
-/* interface TransactionObj {
-  Pizza: number;
-  Books: number;
-  Job: number;
-} */
+// interface TransactionObj {
+//   Pizza: number;
+//   Books: number;
+//   Job: number;
+// }
 
-/* const todaysTransactions: TransactionObj = {
-  Pizza: -10,
-  Books: -5,
-  Job: 50,
-}; */
+// const todaysTransactions: TransactionObj = {
+//   Pizza: -10,
+//   Books: -5,
+//   Job: 50,
+// };
 //There could be a  time where we will not know the names of the property while creating interfaces in advance
 //That is where index signature comes to help
 
-// console.log(todaysTransactions.Pizza);
-// console.log(todaysTransactions["Pizza"]);
+//console.log(todaysTransactions.Pizza);
+//console.log(todaysTransactions["Pizza"]);
 
-// let prop: string = "Pizza";
-// console.log(todaysTransactions[prop]); //Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TransactionObj'.
+//let prop: string = "Pizza";
+//console.log(todaysTransactions[prop]); //Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'TransactionObj'.
 //   No index signature with a parameter of type 'string' was found on type 'TransactionObj'.
 //Same issue
 /* const todaysNet=(transactions:TransactionObj):number{
@@ -493,19 +508,19 @@ TypeScript is cautious—at runtime, someone could access a key that doesn’t e
  */
 //Index signature
 
-/* interface TransactionObj {
+interface TransactionObj {
   //   [index: Boolean]: number; //An index signature parameter type must be 'string', 'number', 'symbol', or a template literal type.
   [index: string]: number; //Keys-string,value-numbers
-} */
+}
 
-/* const todaysTransactions: TransactionObj = {
+const todaysTransactions: TransactionObj = {
   Pizza: -10,
   Books: -5,
   Job: 50,
-}; */
+};
 
 //This can also be used to add properties to this
-interface TransactionObj {
+/* interface TransactionObj {
   [index: string]: number; //Keys-string,value-numbers
   Pizza: number;
   Books: number;
@@ -517,8 +532,8 @@ const todaysTransactions: TransactionObj = {
   Books: -5,
   Job: 50,
   Dave: 42,
-};
-const todaysNet = (transactions: TransactionObj): number => {
+}; */
+/* const todaysNet = (transactions: TransactionObj): number => {
   let total = 0;
   for (const transaction in transactions) {
     const value = transactions[transaction];
@@ -527,9 +542,11 @@ const todaysNet = (transactions: TransactionObj): number => {
     }
   }
   return total;
-};
+}; */
 
-console.log(todaysNet(todaysTransactions));
+// console.log(todaysNet(todaysTransactions));
+
+console.log(todaysTransactions["Dave"]); //Undefined -But typescript does not throw error
 ////////////////////////////////////////
 
 interface Student {
